@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Employee</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Employee</h1>
+        <form th:action="@{/employees/edit/{id}(id=${employee.id})}" th:object="${employee}" method="post">
+            <div class="form-group">
+                <label for="firstName">First Name:</label>
+                <input type="text" id="firstName" th:field="*{firstName}" required>
+            </div>
+            <div class="form-group">
+                <label for="lastName">Last Name:</label>
+                <input type="text" id="lastName" th:field="*{lastName}" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" th:field="*{email}" required>
+            </div>
+            <div class="form-group">
+                <label for="department">Department:</label>
+                <input type="text" id="department" th:field="*{department}">
+            </div>
+            <div class="form-group">
+                <label for="position">Position:</label>
+                <input type="text" id="position" th:field="*{position}">
+            </div>
+            <div class="form-group">
+                <label for="salary">Salary:</label>
+                <input type="number" step="0.01" id="salary" th:field="*{salary}">
+            </div>
+            <button type="submit" class="btn">Update</button>
+            <a th:href="@{/employees}" class="btn btn-cancel">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
